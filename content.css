@@ -1,0 +1,35 @@
+/*
+ * AI-Free Search - Content Styles
+ * Hides Google AI Overview elements via CSS.
+ * When disabled, content.js adds .ai-free-search-disabled to <html>,
+ * which re-shows everything.
+ */
+
+/* === Attribute-based selectors === */
+div[data-attrid="AIOverview"],
+div[data-md="AIOverview"],
+[aria-label="AI Overview"] {
+  display: none !important;
+}
+
+/* === Structural selector: parent of heading containing "AI Overview" text === */
+div#rso > div:has(h2),
+div#rcnt > div:has(h2) {
+  /* These are conditionally hidden by JS - CSS :has() can't match text content */
+}
+
+/* === Elements tagged by content.js === */
+[data-ai-free-hidden="true"] {
+  display: none !important;
+}
+
+/*
+ * When disabled via toggle, restore all hidden elements.
+ * content.js adds this class to <html> when the user disables the extension.
+ */
+html.ai-free-search-disabled div[data-attrid="AIOverview"],
+html.ai-free-search-disabled div[data-md="AIOverview"],
+html.ai-free-search-disabled [aria-label="AI Overview"],
+html.ai-free-search-disabled [data-ai-free-hidden="true"] {
+  display: revert !important;
+}
